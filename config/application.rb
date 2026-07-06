@@ -8,6 +8,15 @@ Bundler.require(*Rails.groups)
 
 Dotenv::Railtie.load
 
+Telegram.bots_config = {
+  default: ENV.fetch('TELEGRAM_BOT_TOKEN'),
+  chat: {
+    token: ENV.fetch('TELEGRAM_BOT_TOKEN'),
+    username: ENV.fetch('TELEGRAM_BOT_NAME'), # to support commands with mentions (/help@ChatBot)
+    server: ENV.fetch('TELEGRAM_BOT_SERVER'), # for Local Bot API Server
+  }
+}
+
 module Filmflare
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.

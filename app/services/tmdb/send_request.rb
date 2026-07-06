@@ -1,4 +1,4 @@
-require 'httparty'
+require "httparty"
 
 module TMDB
   class SendRequest
@@ -6,10 +6,13 @@ module TMDB
 
     class RequestNotFound < StandardError; end
 
-    BASE_URI = 'https://api.themoviedb.org/3/'.freeze
+    BASE_URI = "https://api.themoviedb.org/3/".freeze
+
     REQUEST_MAPPER = {
-      'popular_movies' => { url: 'trending/movie/day', method: :get }, # TODO: response processor for each element??
-      'movie_genres' => { url: 'genre/movie/list', method: :get }
+      "top_rated_movies" => {url: "movie/top_rated", method: :get},
+      "popular_movies" => {url: "movie/popular", method: :get}, # TODO: response processor for each element??
+      "old_popular_movies" => {url: "trending/movie/day", method: :get}, # TODO: pick best
+      "movie_genres" => {url: "genre/movie/list", method: :get}
     }
 
     def initialize(request_name:, params:)
@@ -33,8 +36,8 @@ module TMDB
     def get_request
       HTTParty.get(
         request_url,
-        query: { api_key: ENV.fetch('TMDB_API_KEY'), language: 'en-US' },
-        headers: { 'Content-Type' => 'application/json' }
+        query: {api_key: ENV.fetch("TMDB_API_KEY"), language: "en-US"},
+        headers: {"Content-Type" => "application/json"}
       )
     end
 
@@ -49,3 +52,15 @@ module TMDB
     end
   end
 end
+
+
+#query Query {
+#   allPlanets {
+#     planets {
+#       name
+#       population
+#       terrains
+#       climates
+#     }
+#   }
+# }

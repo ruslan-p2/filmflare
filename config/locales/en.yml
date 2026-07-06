@@ -29,3 +29,28 @@
 
 en:
   hello: "Hello world"
+  bot:
+    greetings_msg: "Hi! What would you like to find?"
+    popular_movies:
+      header: "Popular movies"
+      search_type:
+       popular: "Find trending movies"
+       top_rated: "Find top_rated movies"
+    filters:
+      pick_filters: "Pick a filters for your search"
+    fetching_content_updates: "Get notifications on fresh content"
+    content_search: "Find me a.."
+    stub_content_info: "This is a stub. Would be added in further updates"
+    setup_preferences:
+      movie_search:
+        genre: 'Pick a genre'
+        country: 'Pick a country'
+        period: 'Pick a period'
+      preferences:
+        genre: 'genre'
+        country: 'country'
+        content_type: 'content_type'
+    invalid:
+      input: "Invalid input"
+    action_missing:
+      command: "This is not the way. Action missing: %{command}"
