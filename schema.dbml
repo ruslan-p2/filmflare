@@ -4,7 +4,7 @@ Table content_items {
   external_id varchar [not null]
   content_type varchar [not null]
   title varchar [not null]
-  metadata jsonb [default: `'{}'`]
+  metadata jsonb [default: `{}`]
   tier int [not null]
   fetched_at timestamp
   expires_at timestamp
@@ -47,40 +47,33 @@ Table notification_settings {
   }
 }
 
+Table platforms {
+  id bigint [pk, increment]
+  name varchar
+  source varchar
+  external_id varchar
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+
+  Indexes {
+    external_id [name: "index_platforms_on_external_id"]
+  }
+}
+
 Table user_preferences {
   id bigint [pk, increment]
   user_id bigint
   created_at timestamp [not null]
   updated_at timestamp [not null]
+  genre_ids int [not null, default: `[]`]
+  content_type_ids int [not null, default: `[]`]
+  platform_id bigint
 
   Indexes {
+    content_type_ids [name: "index_user_preferences_on_content_type_ids"]
+    genre_ids [name: "index_user_preferences_on_genre_ids"]
+    platform_id [name: "index_user_preferences_on_platform_id"]
     user_id [name: "index_user_preferences_on_user_id"]
-  }
-}
-
-Table user_preferences_content_types {
-  id bigint [pk, increment]
-  user_preference_id bigint
-  content_type_id bigint
-  created_at timestamp [not null]
-  updated_at timestamp [not null]
-
-  Indexes {
-    content_type_id [name: "index_user_preferences_content_types_on_content_type_id"]
-    user_preference_id [name: "index_user_preferences_content_types_on_user_preference_id"]
-  }
-}
-
-Table user_preferences_genres {
-  id bigint [pk, increment]
-  user_preference_id bigint
-  genre_id bigint
-  created_at timestamp [not null]
-  updated_at timestamp [not null]
-
-  Indexes {
-    genre_id [name: "index_user_preferences_genres_on_genre_id"]
-    user_preference_id [name: "index_user_preferences_genres_on_user_preference_id"]
   }
 }
 
@@ -98,7 +91,4 @@ Table users {
 
 Ref: notification_settings.user_preferences_id > user_preferences.id
 Ref: user_preferences.user_id > users.id
-Ref: user_preferences_content_types.user_preference_id > user_preferences.id
-Ref: user_preferences_content_types.content_type_id > content_types.id
-Ref: user_preferences_genres.user_preference_id > user_preferences.id
-Ref: user_preferences_genres.genre_id > genres.id
+Ref: user_preferences.platform_id > platforms.id

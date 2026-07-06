@@ -97,11 +97,13 @@ recorder.tables.each do |table|
     dbml_type = TYPE_MAP.fetch(col.type, col.type.to_s)
     attrs = []
     attrs << "not null" if col.options[:null] == false
-    if col.options.key?(:default) && !col.options[:default].nil?
-      default = col.options[:default]
-      literal = %i[jsonb json].include?(col.type) ? "`'#{default.to_json}'`" : default.inspect
-      attrs << "default: #{literal}"
+    default = col.options[:default]
+
+    unless default.nil?
+      default = default.empty? ? "`#{default}`" : default.inspect
+      attrs << "default: #{default}"
     end
+    
     suffix = attrs.empty? ? "" : " [#{attrs.join(', ')}]"
     lines << "  #{col.name} #{dbml_type}#{suffix}"
 

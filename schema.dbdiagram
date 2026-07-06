@@ -5,10 +5,99 @@
   "currentViewName": null,
   "defaultView": {
     "detailLevel": "All",
-    "tablePositions": [],
+    "tablePositions": [
+      {
+        "name": "content_items",
+        "schemaName": "public",
+        "x": 959.2177734375,
+        "y": 12
+      },
+      {
+        "name": "content_types",
+        "schemaName": "public",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "name": "genres",
+        "schemaName": "public",
+        "x": 643.478515625,
+        "y": 12
+      },
+      {
+        "name": "notification_settings",
+        "schemaName": "public",
+        "x": 974.8173828125,
+        "y": 482
+      },
+      {
+        "name": "platforms",
+        "schemaName": "public",
+        "x": 327.7392578125,
+        "y": 12
+      },
+      {
+        "name": "user_preferences",
+        "schemaName": "public",
+        "x": 487.7392578125,
+        "y": 482
+      },
+      {
+        "name": "users",
+        "schemaName": "public",
+        "x": 12,
+        "y": 482
+      }
+    ],
     "tableGroupCollapseStates": [],
     "stickyNoteLayouts": [],
-    "referencePaths": []
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "user_preferences_id"
+        ],
+        "firstTableName": "notification_settings",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "user_preferences",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "user_id"
+        ],
+        "firstTableName": "user_preferences",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "users",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "platform_id"
+        ],
+        "firstTableName": "user_preferences",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "platforms",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      }
+    ]
   },
   "views": {}
 }
