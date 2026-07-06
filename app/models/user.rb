@@ -1,4 +1,3 @@
 class User < ApplicationRecord
-  has_one :user_preference
-
+  has_many :user_preferences
 end

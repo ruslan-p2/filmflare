@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_06_22_114124) do
+ActiveRecord::Schema[7.1].define(version: 2026_07_06_172503) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -53,29 +53,26 @@ ActiveRecord::Schema[7.1].define(version: 2026_06_22_114124) do
     t.index ["user_preferences_id"], name: "index_notification_settings_on_user_preferences_id"
   end
 
+  create_table "platforms", force: :cascade do |t|
+    t.string "name"
+    t.string "source"
+    t.string "external_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["external_id"], name: "index_platforms_on_external_id"
+  end
+
   create_table "user_preferences", force: :cascade do |t|
     t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "genre_ids", default: [], null: false, array: true
+    t.integer "content_type_ids", default: [], null: false, array: true
+    t.bigint "platform_id"
+    t.index ["content_type_ids"], name: "index_user_preferences_on_content_type_ids", using: :gin
+    t.index ["genre_ids"], name: "index_user_preferences_on_genre_ids", using: :gin
+    t.index ["platform_id"], name: "index_user_preferences_on_platform_id"
     t.index ["user_id"], name: "index_user_preferences_on_user_id"
-  end
-
-  create_table "user_preferences_content_types", force: :cascade do |t|
-    t.bigint "user_preference_id"
-    t.bigint "content_type_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["content_type_id"], name: "index_user_preferences_content_types_on_content_type_id"
-    t.index ["user_preference_id"], name: "index_user_preferences_content_types_on_user_preference_id"
-  end
-
-  create_table "user_preferences_genres", force: :cascade do |t|
-    t.bigint "user_preference_id"
-    t.bigint "genre_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["genre_id"], name: "index_user_preferences_genres_on_genre_id"
-    t.index ["user_preference_id"], name: "index_user_preferences_genres_on_user_preference_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -86,4 +83,5 @@ ActiveRecord::Schema[7.1].define(version: 2026_06_22_114124) do
     t.index ["telegram_id"], name: "index_users_on_telegram_id", unique: true
   end
 
+  add_foreign_key "user_preferences", "platforms"
 end
