@@ -1,9 +1,9 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+POPULAR_GENRES = %w[Drama Comedy Romance Action Thriller Horror Adventure Mystery Crime Science\ Fiction].freeze
+# top movie genres according to ChatGPT in 2022, would be used to sort first 10 popular genres
+
+POPULAR_GENRES.each.with_index do |genre_name, priority|
+  Genre.find_or_initialize_by(name: genre_name).tap do |genre|
+    genre.priority = priority + 1
+    genre.save!
+  end
+end
