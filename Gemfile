@@ -47,6 +47,8 @@ gem "bootsnap", require: false
 
 gem "httparty"
 gem "dotenv-rails"
+gem "draper"
+gem 'active_model_serializers'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -64,6 +66,7 @@ group :development do
   # gem "spring"
 
   gem "error_highlight", ">= 0.4.0", platforms: [:ruby]
+  gem 'activerecord-analyze'
 end
 
 group :test do
