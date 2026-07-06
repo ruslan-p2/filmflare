@@ -16,7 +16,7 @@ module Filmflare
     # Please, see https://guides.rubyonrails.org/autoloading_and_reloading_constants.html#config-autoload-lib-ignore.
     config.autoload_lib(ignore: %w(assets tasks))
 
-
+    config.redis_url = Rails.application.credentials[Rails.env.to_sym].redis_url
     config.hosts << "9cae-77-253-252-92.ngrok-free.app"
 
     # Configuration for the application, engines, and railties goes here.
